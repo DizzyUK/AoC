@@ -5,7 +5,12 @@ image: mcr.microsoft.com/powershell
 code: /code
 workdir: /code/%year%/%zeroday%
 cmd: pwsh -command ./scenario.ps1
-daypath: %year%/%zeroday%
-inputfile: %year%/%zeroday%/input.txt
-answerfile: %year%/%zeroday%/answer.txt
+daypath: "%year%/%zeroday%"
+inputfile: "%year%/%zeroday%/input.txt"
+answerfile: "%year%/%zeroday%/answer.txt"
 notty: true
+overrides:
+  2026:
+    language: Python
+    image: python:3.15
+    cmd: python scenario.py
